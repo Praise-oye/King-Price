@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "727047581703",
+    "project_id": "kingpriceinsuranceproject",
+    "storage_bucket": "kingpriceinsuranceproject.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:727047581703:android:3bab61d054dfd6fd217aa2",
+        "android_client_info": {
+          "package_name": "com.example.kingprice"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA39zq6XTR3dem-pVnTDGwjB25KfNVtHaI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
