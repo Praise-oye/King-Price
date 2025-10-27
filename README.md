@@ -1,16 +1,25 @@
 # kingprice
+A Flutter app for browsing Pokémon with login functionality, favorites, pagination, search, and theme toggling (light/dark mode).
 
-A new Flutter project.
+## Setup Instructions
 
-## Getting Started
+**Clone the repository**
+git clone
 
-This project is a starting point for a Flutter application.
+**Navigate to directory**
+cd kingprice
 
-A few resources to get you started if this is your first Flutter project:
+**Install Dependancy**
+flutter pub get
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+**Tech Stack**
+Flutter & Dart
+Firebase (Auth, Core)
+BLoC (flutter_bloc) for state management
+HTTP package for Pokémon API calls
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+**Architectural Decisions**
+State management: flutter_bloc for centralized state handling, including Pokémon data, favorites, and theme toggling.
+A single HomeBloc manages the state across Home and FavoritesScreen.
+Theme management: Theme is toggled globally using isDark state in HomeLoadedState.
+Network layer: Simple HTTP calls to Pokémon API. 
