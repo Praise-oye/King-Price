@@ -4,7 +4,7 @@ A Flutter app for browsing Pokémon with login functionality, favorites, paginat
 ## Setup Instructions
 
 **Clone the repository**
-git clone https://github.com/yourusername/kingprice.git
+git clone
 
 **Navigate to directory**
 cd kingprice
