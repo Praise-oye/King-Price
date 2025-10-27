@@ -33,6 +33,7 @@ class AuthenticationBloc extends Bloc<AuthenticationEvent, AuthenticationState> 
 
       if (querySnapshot.docs.isEmpty) {
         emit(LoginFailedState(errorMessage: 'Email does not exist in database'));
+        return;
       }
       final user = await firebaseAuth.signInWithEmailAndPassword(
         email: event.email,
@@ -43,7 +44,16 @@ class AuthenticationBloc extends Bloc<AuthenticationEvent, AuthenticationState> 
       } else {
         emit(LoginFailedState(errorMessage: "Login failed"));
       }
-    } catch (e) {
+    } on FirebaseAuthException catch (e) {
+      if (e.code == "wrong-password" || e.code == "user-not-found") {
+        emit(LoginFailedState(errorMessage: "Email or password is wrong"));
+
+      } else {
+        emit(LoginFailedState(errorMessage: "Email or password is wrong"));
+      }
+    }
+    
+    catch (e) {
       emit(LoginFailedState(errorMessage: e.toString()));
     }
   }

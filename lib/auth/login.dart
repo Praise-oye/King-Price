@@ -34,6 +34,11 @@ class _LoginState extends State<Login> {
             context,
           ).pushReplacement(MaterialPageRoute(builder: (context) => Home()));
         }
+        if (state is LoginFailedState){
+           ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Column(children: [Text(state.errorMessage)])),
+          );
+        }
       },
       builder: (context, state) {
         return Scaffold(
